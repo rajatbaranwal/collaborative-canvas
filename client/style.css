@@ -1,0 +1,127 @@
+:root {
+  --bg: #f7f7f9;
+  --surface: #ffffff;
+  --border: #dcdce3;
+  --shadow: rgba(0,0,0,0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* IMPORTANT: These 3 ensure the canvas actually has height */
+html, body, #app {
+  width: 100%;
+  height: 100%;
+  background: var(--bg);
+  font-family: Inter, sans-serif;
+  overflow: hidden;
+}
+
+/* ------------------- Top Bar ------------------- */
+.top-bar {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 18px;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+/* Text */
+.logo { font-size: 15px; }
+.online-status { font-size: 13px; color: #666; }
+
+/* ------------------- Toolbar ------------------- */
+.toolbar {
+  position: absolute;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 6px 12px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  box-shadow: 0 4px 12px var(--shadow);
+  z-index: 20;
+  pointer-events: none;   /* ✅ Prevent blocking canvas */
+}
+.toolbar * {
+  pointer-events: auto;   /* ✅ Buttons & inputs still clickable */
+}
+
+
+#color {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  background: none;
+}
+
+#width {
+  width: 90px;
+}
+
+.tool-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  font-size: 18px;
+  transition: 0.15s;
+}
+
+.tool-btn:hover {
+  background: #eee;
+}
+
+/* ------------------- Canvas ------------------- */
+#board {
+  position: absolute;
+  top: 64px;
+  left: 0;
+  width: 100vw;          /* Use viewport width */
+  height: calc(100vh - 64px); /* Fill remaining space */
+  display: block;
+  touch-action: none;
+  cursor: crosshair;
+  z-index: 10;
+}
+
+
+/* ------------------- Remote Cursors ------------------- */
+.remote-cursor {
+  position: fixed;
+  pointer-events: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 3px solid;
+  transform: translate(-50%, -50%);
+  z-index: 999;
+}
+
+/* ------------------- Brush Preview ------------------- */
+#brushPreview {
+  position: fixed;
+  pointer-events: none;
+  border-radius: 50%;
+  border: 2px solid #555;
+  background: transparent;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+  transition: width 0.1s, height 0.1s, border-color 0.1s, opacity 0.15s;
+  mix-blend-mode: multiply;
+}

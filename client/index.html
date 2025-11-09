@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Collaborative Canvas</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+   <div id="brushPreview"></div>
+  <div id="app">
+    <header class="top-bar">
+      <div class="logo">🎨 Collaborative Canvas</div>
+      <div id="onlineCount" class="online-status">0 online</div>
+    </header>
+
+    <div class="toolbar">
+      <input type="color" id="color" value="#ff3b3b" />
+      <input type="range" id="width" min="1" max="32" value="6" />
+      <button id="undo" class="tool-btn">⟲</button>
+      <button id="redo" class="tool-btn">⟳</button>
+      <button id="eraser" class="tool-btn">🧽</button>
+      <input type="range" id="eraserSize" min="4" max="64" value="20" />
+
+    </div>
+
+    <canvas id="board"></canvas>
+  </div>
+<script src="/socket.io/socket.io.js"></script>
+<script type="module" src="/main.js"></script>
+
+
+
+</body>
+</html>
